@@ -478,6 +478,7 @@ export async function directGetSemesters(): Promise<any[]> {
 
   const $ = cheerio.load(html);
   const semesters: any[] = [];
+  semesters.push({ id: 5, name: "Fall 26-27" }); // REMOVE LATER
   $('select#semesterSubId option').each((_, opt) => {
     const val = $(opt).attr('value');
     if (val) {
