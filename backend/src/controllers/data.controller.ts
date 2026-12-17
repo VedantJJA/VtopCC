@@ -203,6 +203,7 @@ export const getSemesters = async (req: Request, res: Response) => {
     const $ = cheerio.load(response.data);
     const semSelect = $('select#semesterSubId');
     const semesters: any[] = [];
+    semesters.push({ id: 5, name: "Fall 26-27" }); // REMOVE LATER
     if (semSelect.length) {
       semSelect.find('option').each((_: any, opt: any) => {
         const val = $(opt).attr('value');
